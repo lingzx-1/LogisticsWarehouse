@@ -11,6 +11,9 @@ struct LogItem
     QString action;
     int quantity;
     QString location;
+    int beforeQuantity = 0;
+    int afterQuantity = 0;
+    QString operatorName;
     QString createdAt;
 };
 
@@ -27,6 +30,8 @@ public:
                              int quantity,
                              const QString& location,
                              QString* errorMessage = nullptr);
+
+    bool ensureSchema(QString* errorMessage = nullptr);
 };
 
 #endif // LOGDAO_H

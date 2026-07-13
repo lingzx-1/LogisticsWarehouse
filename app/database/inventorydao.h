@@ -15,6 +15,12 @@ struct InventoryItem
     QString* errorMessage = nullptr;
     int quantity = 0;
     int safetyStock = 0;
+    int capacity = 100;
+
+    int utilizationPercent() const
+    {
+        return capacity > 0 ? quantity * 100 / capacity : 0;
+    }
 };
 
 class InventoryDAO
@@ -32,6 +38,8 @@ public:
                                const QString& location,
                                int quantity,
                                QString* errorMessage = nullptr);
+
+    bool ensureSchema(QString* errorMessage = nullptr);
 };
 
 #endif // INVENTORYDAO_H

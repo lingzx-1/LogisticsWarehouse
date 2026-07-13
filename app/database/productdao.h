@@ -14,6 +14,7 @@ struct ProductRecord
     QString spec;
     QString unit;
     int safetyStock = 0;
+    QString status = "启用";
 };
 
 class ProductDAO
@@ -26,6 +27,8 @@ public:
     bool insert(const ProductRecord& product, QString* errorMessage = nullptr);
     bool update(const ProductRecord& product, QString* errorMessage = nullptr);
     bool remove(int id, QString* errorMessage = nullptr);
+    bool restore(int id, QString* errorMessage = nullptr);
+    bool ensureSchema(QString* errorMessage = nullptr);
 
 };
 

@@ -1,4 +1,5 @@
 #include "databasemanager.h"
+#include "dberror.h"
 
 #include <QSqlError>
 
@@ -27,7 +28,7 @@ bool DatabaseManager::connect(const QString& host,
     m_db.setPassword(password);
 
     if (!m_db.open()) {
-        m_lastError = m_db.lastError().text();
+        m_lastError = DbError::friendly(m_db.lastError().text());
         return false;
     }
 
